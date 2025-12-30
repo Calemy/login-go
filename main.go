@@ -182,5 +182,11 @@ func main() {
 		w.Write(data)
 	})
 
-	http.ListenAndServe(":8080", mux)
+	addr := os.Getenv("BIND")
+	if addr == "" {
+		addr = ":2455"
+	}
+
+	log.Println("Running on " + addr)
+	http.ListenAndServe(addr, mux)
 }
